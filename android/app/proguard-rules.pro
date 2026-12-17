@@ -1,0 +1,2 @@
+-keep class com.ecosystemku.costumestudio.core.CostumeCoreBridge { *; }
+-keep class com.ecosystemku.costumestudio.model.** { *; }

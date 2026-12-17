@@ -1,0 +1,6 @@
+{
+  "name": "Rem Costume Studio",
+  "description": "Standalone Android .moc3 Live2D Costume Modder powered by an MIT-licensed Rust core and Jetpack Compose + OpenGL ES 3.0.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

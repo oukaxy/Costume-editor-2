@@ -1,0 +1,52 @@
+[workspace]
+resolver = "3"
+members = [
+    "vendor/ayatsuri_mit/crates/openmoc3",
+    "vendor/ayatsuri_mit/crates/format",
+    "vendor/ayatsuri_mit/crates/core",
+    "vendor/ayatsuri_mit/crates/import",
+    "vendor/ayatsuri_mit/crates/cmo3",
+    "costume_core",
+    "costume_core_jni",
+]
+exclude = ["vendor/ayatsuri_mit/crates/import/vendor/tinypsd"]
+
+[workspace.package]
+version = "0.6.4"
+edition = "2024"
+authors = ["Ayatsuri2D contributors", "Rem Costume Studio contributors"]
+repository = "https://github.com/Ayatsuri2D/ayatsuri_2d"
+
+[workspace.dependencies]
+ayatsuri-format = { path = "vendor/ayatsuri_mit/crates/format" }
+ayatsuri-core = { path = "vendor/ayatsuri_mit/crates/core" }
+ayatsuri-import = { path = "vendor/ayatsuri_mit/crates/import" }
+openmoc3 = { path = "vendor/ayatsuri_mit/crates/openmoc3" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_bytes = "0.11"
+rmp-serde = "1.3"
+bytemuck = { version = "1", features = ["derive"] }
+miniz_oxide = "0.9"
+thiserror = "2"
+log = "0.4"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+jni = "0.21"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+too_many_arguments = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3
+strip = "symbols"
