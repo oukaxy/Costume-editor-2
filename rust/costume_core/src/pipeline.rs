@@ -481,7 +481,7 @@ fn try_bake_arm_binding(
         .collect();
 
     // Score candidate parameters by actual spatial displacement.
-    let mut probe_puppet = rest_puppet.clone();
+    let mut probe_puppet = create_rest_puppet(base_model);
     let mut scored_params: Vec<(usize, bool, f32)> = Vec::new();
     for (&pi, is_def) in deformer_params
         .iter()
@@ -645,7 +645,7 @@ fn try_bake_arm_binding(
         .collect();
 
     let mut positions_flat = Vec::with_capacity(keyform_count * world_points.len() * 2);
-    let mut pose_puppet = rest_puppet.clone();
+    let mut pose_puppet = create_rest_puppet(base_model);
 
     if use_lbs {
         let joint_count = active_joints.len();
